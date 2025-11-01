@@ -29,29 +29,40 @@ function getComputerChoice () {
     }
 }
 
-let humanScore = 0;
-let computerScore = 0;
+function playGame(rounds = 5) {
 
-function playRound (humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-        console.log(`You draw, ${humanChoice} to ${computerChoice}. ! No points to either!`);
-    } else if (
-        (humanChoice === "rock" && computerChoice === "scissors") ||
-        (humanChoice === "scissors" && computerChoice === "paper") ||
-        (humanChoice === "paper" && computerChoice === "rock")
-    ) {
-        console.log(`You win! Because ${humanChoice} beats ${computerChoice}!`);
-        humanScore += 1;
+    let cpuScore = 0;
+    let humanScore = 0;
+    let roundsPlayed = 0;
+    
+    function playRound (humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            console.log(`You draw, ${humanChoice} to ${computerChoice}. ! No points to either!`);
+        } else if (
+            (humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "scissors" && computerChoice === "paper") ||
+            (humanChoice === "paper" && computerChoice === "rock")
+        ) {
+            console.log(`You win! Because ${humanChoice} beats ${computerChoice}!`);
+            humanScore++;
+        } else {
+            console.log(`You lose! Because ${computerChoice} beats ${humanChoice}!`);
+            cpuScore++;
+        }
+    }
+
+    while (roundsPlayed < rounds) {
+        playRound(getHumanChoice(), getComputerChoice());
+        roundsPlayed += 1;
+    }
+    if (humanScore > cpuScore) {
+        console.log(`You win, ${humanScore} to ${cpuScore}!`);
+    } else if (cpuScore > humanScore) {
+        console.log(`You lose, ${cpuScore} to ${humanScore}!`);
     } else {
-        console.log(`You lose! Because ${computerChoice} beats ${humanChoice}!`)
-        computerScore += 1;
+        console.log(`You tie, ${humanScore}-${cpuScore}!`)
     }
 }
 
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-
-console.log(`Human: ${humanScore} Computer: ${computerScore}`)
+playGame();
+playGame(3);
